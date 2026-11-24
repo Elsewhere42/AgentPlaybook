@@ -25,6 +25,8 @@ A portable set of working rules and skills for coding agents. Write them once he
 
 The agent never starts `personalize`, `pause` or `refresh` on its own. `project-docs` starts only after the user explicitly requests setup, approves the offer or invokes it.
 
+How it works is in [docs/Architecture.md](docs/Architecture.md). How to use it day to day, including setting up a project's checks and working in parallel, is in [docs/Guide.md](docs/Guide.md).
+
 ## Install
 
 The installers copy files into each tool's user folders. They show what they'd do first and only change anything with `--execute` (bash) or `-Mode Execute` (PowerShell). Run them again any time to update; they replace only what they installed.
@@ -113,4 +115,4 @@ At the start of every task, the core rules check for an instructions file (`CLAU
 
 ## Changing it
 
-Edit the files here, run `bash tools/check-skills.sh`, commit, and rerun the installer. Keep user-specific details out of `instructions/`, `skills/` and `install/`; users add those to their private profile or their tool's own instructions.
+Edit the files here, run the check (`bash tools/check-skills.sh && bash tools/test-hooks.sh && bash hooks/check-syntax.sh`), commit, and rerun the installer. [docs/Architecture.md](docs/Architecture.md#extending-it) says where each kind of change goes. Keep user-specific details out of `instructions/`, `skills/` and `install/`; users add those to their private profile or their tool's own instructions.

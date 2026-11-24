@@ -26,6 +26,8 @@ One set of generic always-on rules plus twelve skills and two Claude Code hooks,
 | `tools/check-skills.sh` | Read-only frontmatter check |
 | `tools/test-hooks.sh` | Tests the hooks and `check-syntax.sh` against temporary repos |
 | `docs/Verify.md` | Checks to run after a change |
+| `docs/Architecture.md` | How the parts fit and what happens in a session, with diagrams |
+| `docs/Guide.md` | How to use it: install, project setup, the everyday loop, parallel work, troubleshooting |
 
 ### Skills
 
