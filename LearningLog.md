@@ -57,3 +57,10 @@ Known gotchas to carry from session to session. Add an entry whenever something 
 - **What happened:** The guard's broad-delete check let `rm -rf ~/projects` through. The tests caught it.
 - **Cause:** In `case "$t" in ~|~/*)`, bash expands the unquoted `~` in the pattern to the home folder, so it never matched the literal text `~/projects` from the command. In the same loop, an unquoted `for t in $targets` glob-expanded `*` into file names.
 - **Next time:** Quote literal patterns (`'~'|'~/'*`) and turn globbing off (`set -f`) when splitting command text into words. Under `set -o pipefail`, don't test with `cmd | grep -q`: grep exits early, `cmd` gets SIGPIPE and the pipeline fails even on a match; capture the output first.
+
+## L-007: A project's Stop hook fails silently when the installer wasn't rerun
+
+- **Date:** 2026-12-06
+- **What happened:** A project registered `run-check.sh` as its Stop hook, but `~/.claude/hooks/agent-playbook/` didn't exist, so the check never ran and nothing reported it. The Bash guard wasn't registered either.
+- **Cause:** The installer had last run before the hooks were added to the repository. A Stop hook whose command is missing doesn't show up in the session.
+- **Next time:** Before adding the Stop hook to a project (`verify init`), confirm `~/.claude/hooks/agent-playbook/run-check.sh` exists; if not, rerun `install/install.sh --execute`. Rerun the installer after any change to `hooks/`, as after a skill change.
